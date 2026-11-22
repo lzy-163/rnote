@@ -67,14 +67,14 @@ jobs:
         continue-on-error: true
       - name: Run file compatibility tests
         run: |
-          rnote-cli test\
-            misc/file-tests/v0-5-5-test.rnote\
-            misc/file-tests/v0-5-13-test.rnote\
-            misc/file-tests/v0-6-0-test.rnote\
-            misc/file-tests/v0-9-0-test.rnote\
+          rnote-cli test \
+            misc/file-tests/v0-5-5-test.rnote \
+            misc/file-tests/v0-5-13-test.rnote \
+            misc/file-tests/v0-6-0-test.rnote \
+            misc/file-tests/v0-9-0-test.rnote
       - name: Upload test report
         uses: actions/upload-artifact@v4
         if: success() || failure()
         with:
           name: test-results
-          path: target/nextest/ci/test-report-junit.xml
+          path: _mesonbuild/target/nextest/ci/test-report-junit.xml
