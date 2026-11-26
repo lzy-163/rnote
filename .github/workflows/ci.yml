@@ -16,7 +16,7 @@ jobs:
   check:
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-22.04
-    container: fedora:40
+    container: fedora:41
     steps:
       - name: Install core dependencies
         run: |
